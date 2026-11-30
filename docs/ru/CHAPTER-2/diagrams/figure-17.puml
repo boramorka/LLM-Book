@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+left to right direction
+
+title Фильтрация по метаданным: пост- vs пре-фильтрация
+
+rectangle "Пост-фильтрация" as post #FEF9E7 {
+    rectangle "1. Векторный поиск\ntop-k=20" as p1 #F9E79F
+    rectangle "2. Фильтр\nпо метаданным" as p2 #F9E79F
+    rectangle "3. Результат:\nможет быть < k" as p3 #F5B7B1
+
+    p1 -down-> p2
+    p2 -down-> p3
+
+    note right of post
+        ✅ Простая реализация
+        ❌ Может вернуть мало результатов
+        ❌ Плохо для узких фильтров
+    end note
+}
+
+rectangle "Пре-фильтрация" as pre #EAFAF1 {
+    rectangle "1. Фильтр\nпо метаданным" as r1 #ABEBC6
+    rectangle "2. Векторный поиск\nсреди отфильтрованных" as r2 #ABEBC6
+    rectangle "3. Результат:\nгарантированно k" as r3 #82E0AA
+
+    r1 -down-> r2
+    r2 -down-> r3
+
+    note right of pre
+        ✅ Гарантирует k результатов
+        ✅ Лучше для узких фильтров
+        ❌ Сложнее в реализации
+        ❌ Не все БД поддерживают
+    end note
+}
+
+@enduml

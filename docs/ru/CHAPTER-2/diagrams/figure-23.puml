@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Управление контекстным окном
+
+rectangle "Контекстное окно модели (напр. 8000 токенов)" as window #FEFEFE {
+
+    rectangle "🔧 Системный промпт\n(инструкции, правила)\n~500 токенов" as sys #E8DAEF
+
+    rectangle "📄 Найденные документы\n(контекст из базы знаний)\n~60% от оставшегося" as docs #ABEBC6
+
+    rectangle "💬 История диалога\n(последние сообщения)\n~40% от оставшегося" as hist #AED6F1
+
+    rectangle "❓ Вопрос пользователя\n~100 токенов" as question #FCF3CF
+
+    rectangle "🔒 Резерв для ответа\n~1000 токенов" as reserve #F5B7B1
+}
+
+sys -down[hidden]-> docs
+docs -down[hidden]-> hist
+hist -down[hidden]-> question
+question -down[hidden]-> reserve
+
+note right of window
+    Приоритет заполнения:
+    1. Системный промпт (всегда)
+    2. Вопрос (всегда)
+    3. Документы (до 60% остатка)
+    4. История (оставшееся)
+    5. Резерв для ответа (всегда)
+
+    При нехватке места:
+    • Урезается история (старые сообщения)
+    • Уменьшается число документов
+end note
+
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam object {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+    FontColor #2C3E50
+}
+
+title Ключевые понятия RAG-системы
+
+object "Документ" as doc #FCF3CF {
+    page_content = "Текст статьи..."
+    metadata = {source, date, author}
+    --
+    Единица контента из любого источника
+}
+
+object "Чанк" as chunk #AED6F1 {
+    Фрагмент документа
+    Размер: 200–2000 символов
+    --
+    Перекрытие между соседними чанками
+    сохраняет контекст на границах
+}
+
+object "Эмбеддинг" as emb #E8DAEF {
+    Вектор из 384–4096 чисел
+    --
+    Похожие тексты → близкие векторы
+    Поиск по смыслу, не по словам
+}
+
+object "Индекс" as idx #ABEBC6 {
+    Структура для быстрого поиска
+    --
+    HNSW, IVF, Flat
+    Chroma, FAISS, Pinecone
+}
+
+object "Ретривер" as ret #F5CBA7 {
+    Запрос → релевантные документы
+    --
+    Семантический поиск
+    Гибридный поиск
+    Фильтрация по метаданным
+}
+
+doc -down-> chunk : разбиение
+chunk -down-> emb : векторизация
+emb -down-> idx : хранение
+idx -down-> ret : поиск
+
+@enduml

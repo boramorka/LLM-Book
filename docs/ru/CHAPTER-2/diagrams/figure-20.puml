@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Интеграция памяти диалога в RAG
+
+rectangle "Диалог" as dialog #FCF3CF {
+    rectangle "Q: Какие требования к паролю?" as q1 #FDEBD0
+    rectangle "A: Пароль должен содержать..." as a1 #FDEBD0
+    rectangle "Q: А к логину?" as q2 #F5B7B1
+    q1 -down-> a1
+    a1 -down-> q2
+    note right of q2
+        ❌ Без контекста
+        непонятно: логин к чему?
+    end note
+}
+
+rectangle "Переформулировка" as reform #E8F4FD {
+    rectangle "LLM анализирует\nисторию + текущий вопрос" as r1 #AED6F1
+    rectangle "«А к логину?»\n↓\n«Какие требования\nк логину пользователя?»" as r2 #82E0AA
+    r1 -down-> r2
+}
+
+rectangle "RAG-пайплайн" as rag #EAFAF1 {
+    rectangle "Поиск по\nсамодостаточному вопросу" as search #ABEBC6
+    rectangle "Генерация ответа\nс полным контекстом" as gen #ABEBC6
+    search -down-> gen
+}
+
+q2 -right-> reform
+reform -right-> rag
+
+@enduml

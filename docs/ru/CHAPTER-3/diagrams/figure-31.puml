@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+
+title Стратегии обработки ошибок в Kubeflow
+
+skinparam activity {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 13
+  RoundCorner 15
+}
+
+' --- Верхний уровень: Kubeflow ---
+partition "Уровень Kubeflow" #E3F2FD {
+
+start
+:Выполнение компонента;
+
+if (Успешно?) then (да)
+  :Переход к следующему шагу;
+else (нет)
+  :Настройка retry\nnum_retries=3\nbackoff_duration=60s\nbackoff_factor=2.0;
+
+  note right
+    1-я попытка: 60с
+    2-я попытка: 120с
+    3-я попытка: 240с
+  end note
+
+  if (Retry успешен?) then (да)
+    :Продолжение пайплайна;
+  else (нет)
+    :Пайплайн завершён\nсо статусом failed;
+  endif
+endif
+
+stop
+}
+
+' --- Нижний уровень: код компонента ---
+partition "Уровень кода компонента" #FFF3E0 {
+
+start
+:Вызов внешнего API;
+
+repeat
+  :Попытка выполнения\n(attempt);
+
+  if (Rate limit?) then (да)
+    :Ожидание\nsleep(2^attempt);
+    note right: экспоненциальный backoff
+  else (нет)
+    :Сохранение результата;
+    stop
+  endif
+
+repeat while (attempt < 3)
+
+:Обработка ошибки\nembedding = None;
+
+stop
+}
+
+@enduml

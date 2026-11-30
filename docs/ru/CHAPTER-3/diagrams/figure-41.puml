@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+left to right direction
+
+title От простого промпта к production-системе
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+rectangle "**Промпт**\nВызов API\nОдна функция" as start #BBDEFB
+
+rectangle "**Структурированный вывод**\nJSON\nВалидация\nRetry-логика" as structured #E3F2FD
+
+rectangle "**RAG**\nЧанкинг\nЭмбеддинги\nВекторный поиск\nКонтекст" as rag #FFF3E0
+
+rectangle "**Пайплайн**\nDAG шагов\nKubeflow\nАвтоматизация" as pipeline #E8F5E9
+
+rectangle "**Production**\nВерсионирование\nМониторинг\nТестирование" as prod #F3E5F5
+
+start -right[#1565C0,bold]-> structured
+structured -right[#E65100,bold]-> rag
+rag -right[#388E3C,bold]-> pipeline
+pipeline -right[#7B1FA2,bold]-> prod
+
+rectangle "**Фундаментальные принципы**" as core #C8E6C9 {
+  rectangle "Версионирование\nТестирование\nНаблюдаемость\nМодульность" as principles #A5D6A7
+}
+
+prod -down[#388E3C,bold]-> core
+
+note bottom of core
+  Инструменты меняются,
+  но принципы остаются
+end note
+
+@enduml

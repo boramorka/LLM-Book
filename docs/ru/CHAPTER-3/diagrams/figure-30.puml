@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam activity {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 13
+}
+
+title Версионирование конфигурации пайплайна
+
+start
+
+:Конфигурация запуска\n(chunk_size, model, overlap...);
+
+:JSON-сериализация\nс сортировкой ключей;
+
+:SHA256-хэш\n→ 12 символов;
+
+:Формирование namespace:\n**v_{timestamp}_{config_hash}**;
+note right
+  Пример:
+  v_20240115_143022_a3b7c9d2e1f4
+end note
+
+fork
+  :Индексация с этим\nnamespace;
+fork again
+  :Сохранение config\nрядом с результатами;
+end fork
+
+:Результат: каждый запуск\nоднозначно идентифицирован;
+
+note right
+  **Откат при деградации:**
+  Переключение namespace
+  на предыдущую версию
+  индекса
+end note
+
+stop
+@enduml

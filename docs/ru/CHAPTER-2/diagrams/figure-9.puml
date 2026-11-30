@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 15
+skinparam rectangle {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+    FontColor #2C3E50
+}
+
+title Проблема, которую решает RAG
+
+rectangle "Без RAG" as without #FDEDEC {
+    rectangle "Пользователь\nзадаёт вопрос" as q1 #FCF3CF
+    rectangle "LLM отвечает\nиз обучающих данных" as llm1 #E8DAEF
+    rectangle "❌ Галлюцинации\n❌ Устаревшие данные\n❌ Нет приватных данных" as bad #F5B7B1
+    q1 -down-> llm1
+    llm1 -down-> bad
+}
+
+rectangle "С RAG" as with_rag #EAFAF1 {
+    rectangle "Пользователь\nзадаёт вопрос" as q2 #FCF3CF
+    rectangle "Поиск релевантных\nдокументов" as search #AED6F1
+    rectangle "LLM отвечает\nна основе контекста" as llm2 #E8DAEF
+    rectangle "✅ Точные ответы\n✅ Актуальные данные\n✅ Ссылки на источники" as good #ABEBC6
+    q2 -down-> search
+    search -down-> llm2
+    llm2 -down-> good
+}
+
+without -right[hidden]-> with_rag
+
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam activity {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 13
+}
+
+title Многоуровневая валидация сгенерированных квизов
+
+start
+
+partition "**Структурная валидация**" #E3F2FD {
+  :JSON корректен?;
+  :Все обязательные поля\nприсутствуют?;
+  :Типы соответствуют?\n(options = list, 4 шт.);
+  :Длина вопроса\n10–500 символов?;
+}
+
+partition "**Семантическая валидация**" #FFF3E0 {
+  :Правильный ответ\nесть среди вариантов?;
+  note right
+    Нечёткое сравнение:
+    проверка подстрок
+    при отсутствии точного
+    совпадения
+  end note
+  :Вопрос содержит\nключевые слова темы?;
+  :Варианты ответов\nне повторяются?;
+}
+
+if (Все проверки пройдены?) then (да)
+  :✅ validation_passed = True;
+  :Квиз готов для\nпользователя;
+else (нет)
+  :❌ validation_passed = False;
+  :validation_errors = [...];
+  :Квиз отфильтрован;
+endif
+
+stop
+@enduml

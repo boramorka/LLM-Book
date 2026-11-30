@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Структура промпта для генерации квизов
+
+rectangle "**Промпт для генерации квиза**" as prompt #E3F2FD {
+
+  rectangle "1. Роль\n«Ты — генератор\nобразовательных квизов»" as role #BBDEFB
+
+  rectangle "2. Контекст\nТема: {topic_name}\nОписание: {topic_description}\nФакты: {facts}" as ctx #BBDEFB
+
+  rectangle "3. Требования\n• вопрос опирается на факт\n• ровно 4 варианта ответа\n• только 1 правильный ответ\n• правдоподобные дистракторы\n• заданный уровень сложности" as req #BBDEFB
+
+  rectangle "4. Формат вывода\nТолько JSON\nбез дополнительного текста\n+ пример структуры" as fmt #BBDEFB
+
+  role -[hidden]-> ctx
+  ctx -[hidden]-> req
+  req -[hidden]-> fmt
+}
+
+rectangle "**Ответ модели**" as output #E8F5E9 {
+  rectangle "question\noptions\ncorrect_answer\nexplanation\nbased_on_fact" as json #C8E6C9
+}
+
+prompt -down[#1565C0,bold]-> output : структурированный ответ
+
+note right of prompt
+  Ключевые приёмы:
+  • явная схема JSON
+  • формулировка «только JSON»
+  • пример структуры прямо в промпте
+  • подстановка значений через шаблон
+end note
+
+@enduml

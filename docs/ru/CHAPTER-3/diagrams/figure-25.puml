@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+title Анатомия Kubeflow-компонента
+
+skinparam rectangle {
+  roundCorner 14
+  FontSize 12
+}
+
+rectangle "**@dsl.component**" as decorator #E3F2FD {
+  rectangle "Параметры окружения\nbase_image: python:3.10" as img #BBDEFB
+  rectangle "Зависимости\npackages_to_install:\nopenai, langchain, ..." as pkg #BBDEFB
+}
+
+rectangle "**Python-функция**" as func #FFF3E0 {
+  rectangle "Типизированные аргументы\ntexts: list, model: str" as args #FFE0B2
+  rectangle "Логика обработки\nвызов API, преобразование,\nподготовка результата" as logic #FFE0B2
+  rectangle "Типизированный возврат\n-> list" as ret #FFE0B2
+}
+
+rectangle "**Контейнер выполнения**" as docker #E8F5E9 {
+  rectangle "Изолированная среда\nзапуска в Kubernetes" as env #C8E6C9
+}
+
+note bottom of func
+  Kubeflow использует типы аргументов
+  и возвращаемых значений для
+  автоматической сериализации данных
+  между шагами пайплайна
+end note
+
+decorator -down[#1565C0,bold]-> func : оформляет компонент
+func -down[#E65100,bold]-> docker : при выполнении запускается в
+
+img -[hidden]-> pkg
+args -[hidden]-> logic
+logic -[hidden]-> ret
+
+@enduml

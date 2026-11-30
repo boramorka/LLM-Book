@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam activity {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+    FontColor #2C3E50
+    ArrowColor #2C3E50
+}
+
+title Два потока RAG: индексация и поиск
+
+|#EAFAF1| Поток индексации |
+start
+:Исходные документы\n(PDF, веб-страницы, код);
+:Извлечение текста;
+:Разбиение на чанки;
+:Генерация эмбеддингов\nдля каждого чанка;
+:Сохранение векторов\n+ текст + метаданные\nв векторную БД;
+stop
+
+|#FEF9E7| Поток поиска |
+start
+:Вопрос пользователя;
+:Генерация эмбеддинга\nвопроса;
+:Поиск ближайших\nвекторов в БД;
+:Получение релевантных\nчанков текста;
+:Формирование промпта:\nвопрос + контекст;
+:LLM генерирует ответ;
+stop
+
+@enduml

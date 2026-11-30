@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Управление памятью диалога: три типа + гибрид
+
+rectangle "ConversationBufferMemory" as buf #FCF3CF {
+    rectangle "Сообщение 1\nСообщение 2\nСообщение 3\n...\nСообщение N" as buf_c #FDEBD0
+    note bottom
+        ✅ Полная история
+        ❌ Растёт без ограничений
+        Для: короткие сессии
+    end note
+}
+
+rectangle "BufferWindowMemory" as win #E8F4FD {
+    rectangle "...\nСообщение N-2\nСообщение N-1\nСообщение N" as win_c #AED6F1
+    note bottom
+        ✅ Фиксированный размер
+        ❌ Теряется ранний контекст
+        Для: средние сессии
+    end note
+}
+
+rectangle "SummaryMemory" as sum #E8DAEF {
+    rectangle "Краткое содержание\nвсего диалога\n(2-3 предложения)" as sum_c #D7BDE2
+    note bottom
+        ✅ Экономит токены
+        ❌ Теряются детали
+        Для: длинные сессии
+    end note
+}
+
+rectangle "Гибридная память (лучший подход)" as hybrid #EAFAF1 {
+    rectangle "Суммаризация\nстарых сообщений" as h_sum #ABEBC6
+    rectangle "──────────" as h_sep #EAFAF1
+    rectangle "Последние k\nсообщений полностью" as h_recent #82E0AA
+    h_sum -down-> h_sep
+    h_sep -down-> h_recent
+    note bottom
+        ✅ Полнота недавнего контекста
+        ✅ Экономия на старой истории
+        ✅ Общий контекст сохранён
+    end note
+}
+
+@enduml

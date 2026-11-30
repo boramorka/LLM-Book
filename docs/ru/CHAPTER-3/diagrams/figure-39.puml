@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+
+title Пирамида тестирования LLM-систем
+
+skinparam rectangle {
+  roundCorner 10
+  FontSize 12
+}
+
+rectangle "**Regression на golden set**\nИзвестные примеры → проверка регрессий\ncheck_regression(threshold=0.95)\nЗапуск: при изменениях модели/промпта" as reg #FCE4EC
+
+rectangle "**Integration-тесты**\nВзаимодействие компонентов\nМоки LLM или реальные вызовы\nЗапуск: при merge / deploy" as integ #FFF3E0
+
+rectangle "**Unit-тесты**\nПарсеры, валидаторы, форматтеры\nБыстрые, детерминированные\nЗапуск: каждый коммит" as unit #E8F5E9
+
+unit -[#388E3C,bold]-> integ : ↑ больше охват
+integ -[#E65100,bold]-> reg : ↑ больше реализм
+
+note right of unit
+  **Быстро, дёшево, часто**
+  pytest + моки
+end note
+
+note right of integ
+  **Средняя скорость**
+  Реальные зависимости
+end note
+
+note right of reg
+  **Медленно, дорого, редко**
+  Реальные вызовы LLM
+  RegressionTestSuite
+end note
+@enduml

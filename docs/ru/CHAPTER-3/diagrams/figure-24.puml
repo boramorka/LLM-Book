@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+skinparam object {
+  FontSize 13
+  RoundCorner 18
+}
+
+title Ключевые концепции Kubeflow Pipelines
+
+object "**SDK**" as sdk #FCE4EC {
+  dsl — декораторы и базовые классы
+  compiler — компиляция Python в YAML
+  client — запуск и управление через API
+}
+
+object "**Pipeline**" as pipeline #E3F2FD {
+  Workflow, описанный как
+  Python-функция с декоратором
+  @dsl.pipeline
+  ──
+  Задаёт шаги пайплайна
+  и порядок их выполнения
+}
+
+object "**Component**" as component #FFF3E0 {
+  Отдельный шаг пайплайна
+  в собственном Docker-контейнере
+  ──
+  Изолирован, переиспользуем,
+  обычно оформляется через
+  @dsl.component
+}
+
+object "**Artifact**" as artifact #F3E5F5 {
+  Данные, которые передаются
+  между компонентами
+  ──
+  Это могут быть простые типы
+  или файлы: Dataset, Model и др.
+  ──
+  Обычно хранятся в S3 или GCS
+}
+
+sdk -down[#C62828,dashed]-> pipeline : позволяет описать
+sdk -down[#C62828,dashed]-> component : позволяет описать
+
+pipeline -down[#1565C0]-> component : состоит из шагов
+component -down[#E65100]-> artifact : создаёт и использует
+
+@enduml

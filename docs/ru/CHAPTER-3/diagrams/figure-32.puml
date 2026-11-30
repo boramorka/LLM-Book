@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+left to right direction
+
+skinparam class {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 12
+  RoundCorner 14
+}
+
+title Иерархическая структура банка тем
+
+class "**Category**" as cat #E3F2FD {
+  name: str
+  topics: list[Topic]
+  --
+  Пример: «История науки»
+}
+
+class "**Topic**" as topic #FFF3E0 {
+  name: str
+  description: str
+  facts: list[Fact]
+  keywords: list[str]
+  --
+  Пример: «Открытие пенициллина»
+  keywords: [пенициллин, Флеминг]
+}
+
+class "**Fact**" as fact #F3E5F5 {
+  statement: str
+  source: Optional[str]
+  difficulty: easy | medium | hard
+  --
+  Пример: «Пенициллин открыт в 1928 году»
+  difficulty: easy
+}
+
+cat *-right[#1565C0]-> "*" topic : содержит темы
+topic *-right[#E65100]-> "*" fact : содержит факты
+
+note bottom of topic
+  Ключевые слова помогают
+  проверять, что вопросы
+  действительно относятся к теме
+end note
+
+note bottom of fact
+  Зачем нужна такая структура:
+  • можно управлять сложностью
+  • проще опираться на проверенные факты
+  • удобнее валидировать результат
+end note
+
+@enduml

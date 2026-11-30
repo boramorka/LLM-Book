@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Стратегии работы с длинным контекстом
+
+rectangle "Stuff" as stuff #EAFAF1 {
+    rectangle "Док 1 + Док 2 + Док 3\n↓\nОдин промпт → LLM → Ответ" as stuff_flow #ABEBC6
+    note bottom
+        ✅ Просто
+        ✅ Сохраняет связи между документами
+        ❌ Ограничен размером окна
+        Подходит: до ~5 документов
+    end note
+}
+
+rectangle "MapReduce" as mr #E8F4FD {
+    rectangle "Док 1 → LLM → Частичный ответ 1\nДок 2 → LLM → Частичный ответ 2\nДок 3 → LLM → Частичный ответ 3\n↓\nОбъединение → LLM → Финальный ответ" as mr_flow #AED6F1
+    note bottom
+        ✅ Обрабатывает большие объёмы
+        ✅ Параллельная обработка
+        ❌ Много вызовов LLM
+        ❌ Может потерять связи
+    end note
+}
+
+rectangle "Refine" as refine #FEF9E7 {
+    rectangle "Док 1 → LLM → Ответ v1\nДок 2 + Ответ v1 → LLM → Ответ v2\nДок 3 + Ответ v2 → LLM → Финал" as refine_flow #F9E79F
+    note bottom
+        ✅ Связный итоговый ответ
+        ✅ Контекст накапливается
+        ❌ Последовательная обработка
+        ❌ Зависит от порядка документов
+    end note
+}
+
+@enduml

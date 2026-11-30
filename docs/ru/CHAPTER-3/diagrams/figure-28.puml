@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 13
+}
+
+title Компиляция и запуск пайплайна в Kubeflow
+
+rectangle "**Python-определение**\n@dsl.pipeline\ndef indexing_pipeline(...):" as py #E3F2FD
+
+rectangle "**compiler.Compiler()\n.compile()**" as compile #FFF3E0;line.bold
+
+rectangle "**YAML-спецификация**\nindexing_pipeline.yaml" as yaml #E8F5E9
+
+py -[#1565C0,bold]-> compile
+compile -[#E65100,bold]-> yaml
+
+rectangle "**Способ 1: UI**\nЗагрузка в Kubeflow UI\nРучной запуск" as ui #F3E5F5
+
+rectangle "**Способ 2: Python-клиент**\nClient().create_run_from_\npipeline_package()\nПрограммный запуск" as client #F3E5F5
+
+yaml -[#7B1FA2]-> ui
+yaml -[#7B1FA2]-> client
+
+rectangle "**Kubeflow кластер**\nВыполнение на Kubernetes\nЛоги, метрики, артефакты" as cluster #C8E6C9;line.bold
+
+ui -[#388E3C,bold]-> cluster
+client -[#388E3C,bold]-> cluster
+@enduml

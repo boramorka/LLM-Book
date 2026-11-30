@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Два способа передачи данных между компонентами
+
+rectangle "Компонент A" as a #E8F5E9
+rectangle "Компонент B" as b #E8F5E9
+
+rectangle "**Простые типы**\n(автосериализация)" as simple #E3F2FD {
+  rectangle "int, str, float\nbool, list, dict" as types #BBDEFB
+  rectangle "Автоматическая\nсериализация через JSON" as auto #BBDEFB
+  types -[hidden]-> auto
+}
+
+rectangle "**Артефакты**\n(для больших данных)" as complex #FFF3E0 {
+  rectangle "Input/Output\nDataset, Model" as atypes #FFE0B2
+  rectangle "Сохранение в S3 / GCS\nДоступ по пути к файлу" as store #FFE0B2
+  atypes -[hidden]-> store
+}
+
+' --- Потоки данных ---
+a -down[#1565C0,bold]-> simple : return value
+simple -down[#1565C0,bold]-> b : аргументы функции
+
+a -down[#E65100,bold]-> complex : запись в файл\n(output.path)
+complex -down[#E65100,bold]-> b : чтение из файла\n(input.path)
+
+note bottom
+  Простые типы удобны для параметров
+  и небольших результатов
+  
+  Артефакты используются для работы
+  с файлами, датасетами и моделями
+  и упрощают отладку и анализ
+end note
+
+@enduml

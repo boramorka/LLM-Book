@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Три уровня тестирования генеративных систем
+
+rectangle "**Тесты на структуру**\n(детерминированные)" as struct #E8F5E9 {
+  rectangle "✓ Все поля присутствуют\n✓ 4 варианта ответа\n✓ Ответ среди вариантов\n✓ Варианты уникальны" as s1 #C8E6C9
+  rectangle "Запуск: каждый коммит\nМоки: mock LLM client" as s2 #C8E6C9
+}
+
+rectangle "**Статистические тесты**\n(на выборке)" as stat #E3F2FD {
+  rectangle "Генерация 20+ квизов\n→ подсчёт pass_rate\n→ assert pass_rate ≥ 90%" as st1 #BBDEFB
+  rectangle "Запуск: регулярно\nИспользует: реальный LLM" as st2 #BBDEFB
+}
+
+rectangle "**Golden set тесты**\n(регрессионные)" as golden #FFF3E0 {
+  rectangle "Эталонные примеры\nс ожидаемыми свойствами\n(ключевые слова, паттерны)" as g1 #FFE0B2
+  rectangle "Запуск: при изменениях\nЛовит: регрессии качества" as g2 #FFE0B2
+}
+
+struct -[#388E3C,bold]-> stat : быстрые\n→ глубже
+stat -[#1565C0,bold]-> golden : статистика\n→ эталоны
+
+note bottom
+  Комбинация подходов нужна, т.к.
+  один и тот же вход может давать
+  разные валидные выходы
+end note
+@enduml

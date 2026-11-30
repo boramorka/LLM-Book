@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Три источника перемен и защита от них
+
+rectangle "**Данные меняются**" as data #E3F2FD {
+  rectangle "Документация обновляется\nНовые источники\nУстаревшие удаляются" as d1 #BBDEFB
+}
+rectangle "→ Инкрементальная\nпереиндексация\n+ версионирование\nиндексов" as dsol #E8F5E9
+
+rectangle "**Зависимости обновляются**" as deps #FFF3E0 {
+  rectangle "Новая версия LangChain\nизменяет API/поведение" as dep1 #FFE0B2
+}
+rectangle "→ Фиксация версий\nв requirements.txt\n+ тесты при обновлении" as depsol #E8F5E9
+
+rectangle "**Модели провайдеров\nобновляются**" as model #FCE4EC {
+  rectangle "Модель работает иначе\nчем месяц назад\nбез уведомления" as m1 #FFCDD2
+}
+rectangle "→ Regression-тесты\n+ self-hosted модели\n+ фиксация версий API" as msol #E8F5E9
+
+data -[#1565C0,bold]-> dsol
+deps -[#E65100,bold]-> depsol
+model -[#C62828,bold]-> msol
+
+note bottom
+  **Принцип:** устойчивость к переменам
+  требует сознательного проектирования
+end note
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam activity {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+}
+
+title Оценка качества поиска
+
+start
+
+:Подготовить тестовый набор:\npары (запрос, релевантные документы);
+
+:Выполнить поиск для\nкаждого запроса;
+
+fork
+    :Accuracy@k\n──────────\nДоля запросов, для которых\nхотя бы 1 релевантный\nдокумент в top-k;
+fork again
+    :MRR\n──────────\nСредняя обратная позиция\nпервого релевантного\nдокумента (1/rank);
+fork again
+    :NDCG\n──────────\nУчитывает позиции\nвсех релевантных\nдокументов в ранжировании;
+end fork
+
+:Сравнить метрики\nмежду конфигурациями;
+
+if (Метрики удовлетворительны?) then (да)
+    :Использовать конфигурацию\nв продакшене;
+    stop
+else (нет)
+    :Изменить параметры:\n• модель эмбеддингов\n• размер чанка\n• стратегию поиска;
+    stop
+endif
+
+@enduml

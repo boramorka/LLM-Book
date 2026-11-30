@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Построение и хранение векторного индекса
+
+rectangle "Чанки текста" as chunks #FCF3CF
+
+rectangle "Модель эмбеддингов" as emb_model #E8DAEF
+
+rectangle "Векторы (эмбеддинги)" as vectors #AED6F1
+
+rectangle "Векторные базы данных" as vdb #EAFAF1 {
+    rectangle "Chroma\n─────────\nЛёгкая, для прототипов\nЛокальное хранение\nПростой API" as chroma #ABEBC6
+
+    rectangle "FAISS (Meta)\n─────────\nВысокая скорость\nЛокальная работа\nHNSW / IVF индексы" as faiss #ABEBC6
+
+    rectangle "Pinecone / Milvus\n─────────\nОблачные решения\nМасштабирование\nПре-фильтрация" as cloud #ABEBC6
+}
+
+rectangle "Поиск" as search #FEF9E7 {
+    rectangle "Запрос → вектор → top-k ближайших" as query #F9E79F
+}
+
+chunks -down-> emb_model : генерация
+emb_model -down-> vectors
+vectors -down-> vdb : сохранение
+vdb -down-> search : similarity_search
+
+note right of vdb
+    Алгоритмы поиска:
+    • Flat — точный, O(n)
+    • HNSW — быстрый, recall 95%+
+    • IVF — кластерный, экономичный
+end note
+
+@enduml

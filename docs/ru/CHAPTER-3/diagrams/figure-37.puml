@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Три типа артефактов, требующих версионирования
+
+rectangle "**Промпты**" as prompts #FCE4EC {
+  rectangle "Меняются чаще всего\nНебольшое изменение =\nизменение поведения\n──\nОтдельные файлы + git\nВерсия в метаданных\nкаждого запуска" as p1 #FFCDD2
+}
+
+rectangle "**Данные**" as data #E3F2FD {
+  rectangle "Базы знаний, документы\nОбновление → изменение\nкачества RAG\n──\nВерсионированные\nnamespace в\nвекторных БД" as d1 #BBDEFB
+}
+
+rectangle "**Конфигурация**" as config #FFF3E0 {
+  rectangle "Параметры чанкинга\nВыбор модели\nПороги валидации\n──\nСохраняется с\nрезультатами\nкаждого запуска" as c1 #FFE0B2
+}
+
+rectangle "**Воспроизводимость**\nЛюбой предыдущий результат\nможно воспроизвести" as repro #E8F5E9;line.bold
+
+prompts -[#C62828,bold]-> repro
+data -[#1565C0,bold]-> repro
+config -[#E65100,bold]-> repro
+@enduml

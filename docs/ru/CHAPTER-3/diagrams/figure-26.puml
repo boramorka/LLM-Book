@@ -1,0 +1,80 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam linetype ortho
+
+title Пайплайн индексации документации (DAG)
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+' --- Источники ---
+rectangle "**Источники данных**" as sources #E3F2FD {
+  rectangle "📄 Confluence\nload_confluence_docs" as s1 #BBDEFB
+  rectangle "📝 Google Docs" as s2 #BBDEFB
+  rectangle "📁 Markdown-файлы" as s3 #BBDEFB
+}
+
+note right of s1
+  space_key, URL, токен
+end note
+
+' --- Обработка ---
+rectangle "**Обработка**" as processing #FFF3E0 {
+  rectangle "Объединение документов" as merge #FFE0B2
+  rectangle "Чанкинг\nchunk_documents" as chunk #FFE0B2
+  rectangle "Создание эмбеддингов\ncreate_embeddings" as embed #FFE0B2
+}
+
+note right of chunk
+  chunk_size = 1000
+  chunk_overlap = 200
+  RecursiveCharacterTextSplitter
+end note
+
+note right of embed
+  Батчи по 100 текстов
+  text-embedding-3-small
+end note
+
+' --- Индексация ---
+rectangle "**Индексация**" as indexing #E8F5E9 {
+  rectangle "Запись в векторное хранилище\nindex_to_pinecone" as index #C8E6C9
+  rectangle "Валидация индекса" as validate #C8E6C9
+}
+
+note right of index
+  upsert батчами по 100
+  namespace для версионирования
+end note
+
+' --- Результат ---
+rectangle "**Результат**" as result #F3E5F5 {
+  rectangle "Индекс обновлён\nЛоги и артефакты сохранены" as done #E1BEE7
+}
+
+' --- Потоки ---
+s1 -down-> merge
+s2 -down-> merge
+s3 -down-> merge
+
+merge -down-> chunk
+chunk -down-> embed
+embed -down-> index
+index -down-> validate
+validate -down-> done
+
+' --- Примечание ---
+note left of processing
+  Преимущества Kubeflow:
+  • Сбой одного источника
+    не останавливает остальные
+  • Возможность retry
+    только для упавших шагов
+  • Централизованные логи в UI
+end note
+
+@enduml

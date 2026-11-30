@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Три измерения наблюдаемости LLM-системы
+
+rectangle "**Технические метрики**\n(здоровье системы)" as tech #E3F2FD {
+  rectangle "• Latency вызовов\n• Частота ошибок\n• Потребление токенов\n• Стоимость\n──\nСобираются для\nкаждого компонента" as t1 #BBDEFB
+}
+
+rectangle "**Метрики качества**\n(решение задачи)" as quality #E8F5E9 {
+  rectangle "• % валидных генераций\n• Оценки пользователей\n• Автоматические проверки\n──\nОтслеживание трендов\nРеакция на деградацию" as q1 #C8E6C9
+}
+
+rectangle "**Трассировка запросов**\n(отладка)" as trace #FFF3E0 {
+  rectangle "• Путь запроса через\n  все компоненты\n• Промежуточные\n  результаты\n──\nКритично для\nотладки в продакшене" as tr1 #FFE0B2
+}
+
+rectangle "**MetricsCollector**\nrecord_llm_call()\nrecord_pipeline_run()" as collector #F3E5F5;line.bold
+
+tech -[#1565C0]-> collector
+quality -[#388E3C]-> collector
+trace -[#E65100]-> collector
+@enduml

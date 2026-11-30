@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Граф зависимостей пайплайна индексации
+
+rectangle "**@dsl.pipeline**\nindexing_pipeline" as pipe #E3F2FD;line.bold {
+
+  rectangle "load_confluence_docs\n(space_key, url)" as load #BBDEFB
+  rectangle "chunk_documents\n(documents, chunk_size,\nchunk_overlap)" as chunk #BBDEFB
+  rectangle "create_embeddings\n(chunks, model)" as embed #BBDEFB
+  rectangle "index_to_pinecone\n(chunks, index_name,\nnamespace)" as index #BBDEFB
+
+  load -[#1565C0,bold]-> chunk : **.output**\n(list документов)
+  chunk -[#1565C0,bold]-> embed : **.output**\n(list чанков)
+  embed -[#1565C0,bold]-> index : **.output**\n(чанки + эмбеддинги)
+}
+
+rectangle "**Параметры пайплайна**" as params #FFF3E0 {
+  rectangle "confluence_space = \"DOC\"\nchunk_size = 1000\nembedding_model = \"text-embedding-3-small\"\npinecone_index = \"documentation\"" as plist #FFE0B2
+}
+
+params -[#E65100,dashed]-> pipe : конфигурация\nбез изменения кода\n(dev / staging / prod)
+@enduml

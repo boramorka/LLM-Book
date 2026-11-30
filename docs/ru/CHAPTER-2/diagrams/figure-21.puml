@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam nodesep 8
+skinparam ranksep 8
+skinparam component {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+}
+
+title Архитектура чат-бота с RAG
+
+package "Пользователь" as user #FCF3CF {
+    [Веб-чат / Мессенджер / API] as ui
+}
+
+package "Слой интерфейса" as interface_layer #FEF9E7 {
+    [Приём сообщений] as recv
+    [Отображение ответов\n+ источники] as display
+}
+
+package "Слой памяти" as memory_layer #E8DAEF {
+    [История диалога] as history
+    [Суммаризация\nстарых сообщений] as summary
+    [Переформулировка\nзапроса] as reformulate
+}
+
+package "Слой ретривала" as retrieval_layer #E8F4FD {
+    [Векторный поиск] as vsearch
+    [Фильтрация по\nметаданным] as filter
+    [Переранжирование] as rerank
+}
+
+package "Слой генерации" as generation_layer #EAFAF1 {
+    [Сборка промпта:\nинструкции + контекст\n+ история + вопрос] as prompt_build
+    [LLM генерирует ответ] as llm_gen
+    [Постобработка\nи валидация] as postprocess
+}
+
+ui -down-> recv
+recv -down-> reformulate
+history -right-> reformulate
+summary -right-> history
+reformulate -down-> vsearch
+vsearch -down-> filter
+filter -down-> rerank
+rerank -down-> prompt_build
+history -down[hidden]-> prompt_build
+prompt_build -down-> llm_gen
+llm_gen -down-> postprocess
+postprocess -up-> display
+display -up-> ui
+
+@enduml
