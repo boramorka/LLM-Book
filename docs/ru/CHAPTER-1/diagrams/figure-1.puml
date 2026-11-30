@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #F0F4FF
+skinparam activityBorderColor #4A6FA5
+skinparam activityDiamondBackgroundColor #FFF3E0
+skinparam activityDiamondBorderColor #E65100
+skinparam arrowColor #4A6FA5
+
+start
+:Пользователь отправляет сообщение;
+
+partition "Входная модерация" {
+  :Проверка сообщения по категориям
+  (harassment, hate, self-harm, sexual, violence);
+  :Сравнение score с порогами
+  для каждой категории;
+
+  if (Score >= порог\nхотя бы в одной\nкатегории?) then (да)
+    :Блокировка запроса
+    stage = "input"; <<#FFD0D0>>
+    stop
+  else (нет)
+  endif
+}
+
+:Сообщение передаётся в LLM;
+:LLM генерирует ответ;
+
+partition "Выходная модерация" {
+  :Проверка ответа модели
+  по тем же категориям;
+  :Сравнение score с порогами;
+
+  if (Score >= порог?) then (да)
+    :Блокировка ответа
+    stage = "output"; <<#FFD0D0>>
+    stop
+  else (нет)
+  endif
+}
+
+:Ответ доставлен пользователю; <<#D0FFD0>>
+stop
+
+' уменьшенный масштаб, чтобы высокая диаграмма не обрезалась лимитом PlantUML
+scale 3
+@enduml

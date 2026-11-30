@@ -1,0 +1,12 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+component "Синхронный подход\n---\n1. Проверка входа\n2. Ожидание...\n3. Генерация\n4. Ожидание...\n5. Проверка выхода\n---\nПоследовательно\nБольше latency\nПроще реализация" as Sync #FCE4EC
+
+component "Асинхронный подход\n---\nПроверка входа + Генерация\nзапускаются параллельно!\nЗатем проверка выхода\n---\nМеньше latency\ncancel() при блокировке" as Async #E8F5E9
+
+Sync -[hidden]right-> Async
+@enduml

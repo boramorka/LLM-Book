@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+component "MVP работает" as MVP #FFFDE7
+
+component "Тестирование\n---\nТестовый набор\nРегрессионные тесты\nНегативные тесты" as Test #E8F5E9
+
+component "Мониторинг\n---\nТехнические метрики\nМетрики качества\nБизнес-метрики" as Mon #E3F2FD
+
+component "Логирование\n---\nВходы / выходы\nЛатенси / токены\nМаскирование PII" as Log #F3E5F5
+
+component "Стоимость\n---\nТрекинг затрат\nАлерты на бюджет\nОптимизация токенов" as Cost #FCE4EC
+
+component "Latency\n---\nСтриминг\nКэширование\nАсинхронность" as Lat #FFF3E0
+
+MVP -down-> Test
+MVP -down-> Mon
+MVP -down-> Log
+MVP -down-> Cost
+MVP -down-> Lat
+
+component "Production-ready LLM-приложение" as Prod #D0FFD0
+
+Test -down-> Prod
+Mon -down-> Prod
+Log -down-> Prod
+Cost -down-> Prod
+Lat -down-> Prod
+@enduml

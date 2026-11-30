@@ -1,0 +1,12 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+component "Прямой ответ\n---\nВопрос -> Ответ (один шаг)\nОшибка на первом токене =\nвесь ответ неверный\nНельзя понять, где ошибка\n---\nПоверхностный, сложно\nотлаживать" as Direct #FCE4EC
+
+component "Chain of Thought\n---\nВопрос -> Шаг 1 -> Шаг 2\n-> ... -> Ответ\nКаждый шаг опирается\nна предыдущий\n---\nГлубокая проработка,\nлегко отлаживать" as CoT #E8F5E9
+
+Direct -[hidden]right-> CoT
+@enduml

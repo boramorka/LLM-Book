@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+rectangle "Входные\nданные" as Input #FFFDE7
+
+rectangle "Шаг 1\nИзвлечение\nфактов" as Step1 #E3F2FD
+rectangle "Шаг 2\nКатегоризация" as Step2 #E3F2FD
+rectangle "Шаг 3\nГенерация\nответа" as Step3 #E3F2FD
+rectangle "Шаг 4\nВалидация\nформата" as Step4 #E3F2FD
+
+rectangle "Результат" as Output #D0FFD0
+
+Input -right-> Step1 : JSON
+Step1 -right-> Step2 : JSON
+Step2 -right-> Step3 : JSON
+Step3 -right-> Step4 : JSON
+Step4 -right-> Output
+
+note bottom of Step1
+  Каждый шаг:
+  узкая задача +
+  чёткий контракт
+end note
+
+note bottom of Step3
+  Промежуточные
+  результаты
+  сохраняются
+end note
+@enduml

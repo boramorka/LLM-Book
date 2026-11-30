@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #F0F4FF
+skinparam activityBorderColor #4A6FA5
+skinparam activityDiamondBackgroundColor #FFF3E0
+skinparam activityDiamondBorderColor #E65100
+skinparam arrowColor #4A6FA5
+
+start
+:Входящее обращение клиента;
+:Извлечение фактов;
+:Категоризация;
+
+if (Категория?) then (INFORMATION)
+  if (Есть в FAQ?) then (да)
+    :Вернуть готовый\nответ из FAQ; <<#D0FFD0>>
+    stop
+  else (нет)
+  endif
+elseif (COMPLAINT) then
+  :Анализ серьёзности;
+  :Генерация ответа\nс извинениями;
+  :Передача\nоператору; <<#FFD0D0>>
+  stop
+elseif (OTHER, LOW) then
+  :Стандартное\nподтверждение; <<#D0FFD0>>
+  stop
+else (сложный случай)
+endif
+
+:Генерация ответа (LLM);
+:Валидация ответа;
+:Финальный ответ; <<#D0FFD0>>
+stop
+
+@enduml

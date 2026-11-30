@@ -1,0 +1,51 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam ArrowColor #4A6FA5
+skinparam ArrowThickness 1.2
+
+skinparam rectangle {
+  RoundCorner 18
+  FontSize 12
+  Padding 10
+  BorderColor #4A6FA5
+}
+
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #D6B656
+  FontSize 11
+}
+
+title Chain of Thought: как формируется решение
+
+rectangle "**Задача**" as Task #FFFDE7
+
+rectangle "**Шаг 1. Анализ задачи**\nВыделение ключевых фактов\nи ограничений" as S1 #E3F2FD
+
+rectangle "**Шаг 2. Поиск вариантов**\nПеречисление возможных\nспособов решения" as S2 #E3F2FD
+
+rectangle "**Шаг 3. Сравнение вариантов**\nОценка стоимости, сроков\nи рисков каждого подхода" as S3 #E3F2FD
+
+rectangle "**Шаг 4. Выбор решения**\nОбоснование оптимального\nварианта" as S4 #E3F2FD
+
+rectangle "**Итоговый результат**" as Result #D0FFD0
+
+Task -down-> S1 : исходный контекст
+S1 -down-> S2 : факты и ограничения
+S2 -down-> S3 : варианты решения
+S3 -down-> S4 : варианты + оценка
+S4 -down-> Result : выбранный подход
+
+note right of S2
+Каждый следующий шаг
+использует результаты
+предыдущих шагов
+и уточняет решение
+end note
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #F0F4FF
+skinparam activityBorderColor #4A6FA5
+skinparam activityDiamondBackgroundColor #FFF3E0
+skinparam activityDiamondBorderColor #E65100
+skinparam arrowColor #4A6FA5
+
+start
+:Пользовательский ввод;
+
+partition "Уровень 1: Паттерны" {
+  :Поиск injection-паттернов\n(regex: "игнорируй инструкции",\n"забудь всё", "новая роль"...);
+
+  if (Паттерн найден?) then (да)
+    :Блокировка; <<#FFD0D0>>
+    stop
+  else (нет)
+  endif
+}
+
+partition "Уровень 2: Разделение" {
+  :Санитизация\n(удаление маркеров);
+  :Обёртка в <<<USER_INPUT>>>\nразделение инструкций\nи данных;
+}
+
+:Безопасный промпт\nпередаётся в LLM; <<#D0FFD0>>
+stop
+
+@enduml
