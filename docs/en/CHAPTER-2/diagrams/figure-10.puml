@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam activity {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+    FontColor #2C3E50
+    ArrowColor #2C3E50
+}
+
+title Two RAG flows: indexing and retrieval
+
+|#EAFAF1| Indexing flow |
+start
+:Source documents\n(PDF, web pages, code);
+:Text extraction;
+:Splitting into chunks;
+:Generating embeddings\nfor each chunk;
+:Saving vectors\n+ text + metadata\nto the vector DB;
+stop
+
+|#FEF9E7| Retrieval flow |
+start
+:User question;
+:Generating an embedding\nfor the question;
+:Searching for the nearest\nvectors in the DB;
+:Retrieving the relevant\ntext chunks;
+:Building the prompt:\nquestion + context;
+:LLM generates the answer;
+stop
+
+@enduml

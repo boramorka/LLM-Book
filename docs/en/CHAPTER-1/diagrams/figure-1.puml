@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #F0F4FF
+skinparam activityBorderColor #4A6FA5
+skinparam activityDiamondBackgroundColor #FFF3E0
+skinparam activityDiamondBorderColor #E65100
+skinparam arrowColor #4A6FA5
+
+start
+:User sends a message;
+
+partition "Input moderation" {
+  :Check the message by category
+  (harassment, hate, self-harm, sexual, violence);
+  :Compare the score with thresholds
+  for each category;
+
+  if (Score >= threshold\nfor at least one\ncategory?) then (yes)
+    :Block the request
+    stage = "input"; <<#FFD0D0>>
+    stop
+  else (no)
+  endif
+}
+
+:Message is passed to the LLM;
+:LLM generates a response;
+
+partition "Output moderation" {
+  :Check the model's response
+  against the same categories;
+  :Compare the score with thresholds;
+
+  if (Score >= threshold?) then (yes)
+    :Block the response
+    stage = "output"; <<#FFD0D0>>
+    stop
+  else (no)
+  endif
+}
+
+:Response is delivered to the user; <<#D0FFD0>>
+stop
+
+' reduced scale so the tall diagram is not cut by the PlantUML limit
+scale 3
+@enduml

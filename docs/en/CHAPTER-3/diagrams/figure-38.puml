@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Three dimensions of LLM system observability
+
+rectangle "**Technical metrics**\n(system health)" as tech #E3F2FD {
+  rectangle "• Call latency\n• Error rate\n• Token consumption\n• Cost\n──\nCollected for\neach component" as t1 #BBDEFB
+}
+
+rectangle "**Quality metrics**\n(solving the task)" as quality #E8F5E9 {
+  rectangle "• % of valid generations\n• User ratings\n• Automatic checks\n──\nTrend tracking\nReaction to degradation" as q1 #C8E6C9
+}
+
+rectangle "**Request tracing**\n(debugging)" as trace #FFF3E0 {
+  rectangle "• The path of a request through\n  all components\n• Intermediate\n  results\n──\nCritical for\ndebugging in production" as tr1 #FFE0B2
+}
+
+rectangle "**MetricsCollector**\nrecord_llm_call()\nrecord_pipeline_run()" as collector #F3E5F5;line.bold
+
+tech -[#1565C0]-> collector
+quality -[#388E3C]-> collector
+trace -[#E65100]-> collector
+@enduml

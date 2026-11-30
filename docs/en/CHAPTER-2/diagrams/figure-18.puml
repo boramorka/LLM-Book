@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 10
+
+title The three stages of handling a question in RAG
+
+|#FCF3CF| Stage 1: Retrieval |
+start
+:User question;
+:Generating an embedding for the question;
+:Searching for the top-k similar chunks\nin the vector DB;
+:Optional: reranking\nwith a cross-encoder;
+
+|#E8F4FD| Stage 2: Augmentation |
+:Formatting the found\nchunks with separators;
+:Adding source numbers;
+:Assembling the prompt:\ninstructions + context + question;
+
+|#EAFAF1| Stage 3: Generation |
+:LLM processes the prompt;
+:Generating the answer\nwith source citations;
+:Post-processing:\nconfidence check;
+:Answer + list of sources;
+stop
+
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Three levels of testing generative systems
+
+rectangle "**Structure tests**\n(deterministic)" as struct #E8F5E9 {
+  rectangle "✓ All fields are present\n✓ 4 answer options\n✓ Answer is among the options\n✓ Options are unique" as s1 #C8E6C9
+  rectangle "Run: every commit\nMocks: mock LLM client" as s2 #C8E6C9
+}
+
+rectangle "**Statistical tests**\n(on a sample)" as stat #E3F2FD {
+  rectangle "Generate 20+ quizzes\n→ compute pass_rate\n→ assert pass_rate ≥ 90%" as st1 #BBDEFB
+  rectangle "Run: regularly\nUses: real LLM" as st2 #BBDEFB
+}
+
+rectangle "**Golden set tests**\n(regression)" as golden #FFF3E0 {
+  rectangle "Reference examples\nwith expected properties\n(keywords, patterns)" as g1 #FFE0B2
+  rectangle "Run: on changes\nCatches: quality regressions" as g2 #FFE0B2
+}
+
+struct -[#388E3C,bold]-> stat : fast\n→ deeper
+stat -[#1565C0,bold]-> golden : statistics\n→ references
+
+note bottom
+  A combination of approaches is needed,
+  since the same input can produce
+  different valid outputs
+end note
+@enduml

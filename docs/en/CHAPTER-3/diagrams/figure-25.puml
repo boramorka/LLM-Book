@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+title Anatomy of a Kubeflow component
+
+skinparam rectangle {
+  roundCorner 14
+  FontSize 12
+}
+
+rectangle "**@dsl.component**" as decorator #E3F2FD {
+  rectangle "Environment parameters\nbase_image: python:3.10" as img #BBDEFB
+  rectangle "Dependencies\npackages_to_install:\nopenai, langchain, ..." as pkg #BBDEFB
+}
+
+rectangle "**Python function**" as func #FFF3E0 {
+  rectangle "Typed arguments\ntexts: list, model: str" as args #FFE0B2
+  rectangle "Processing logic\nAPI call, transformation,\npreparing the result" as logic #FFE0B2
+  rectangle "Typed return value\n-> list" as ret #FFE0B2
+}
+
+rectangle "**Execution container**" as docker #E8F5E9 {
+  rectangle "Isolated environment\nlaunched in Kubernetes" as env #C8E6C9
+}
+
+note bottom of func
+  Kubeflow uses the argument types
+  and return value types to
+  automatically serialize data
+  between pipeline steps
+end note
+
+decorator -down[#1565C0,bold]-> func : wraps the component
+func -down[#E65100,bold]-> docker : runs inside when executed
+
+img -[hidden]-> pkg
+args -[hidden]-> logic
+logic -[hidden]-> ret
+
+@enduml

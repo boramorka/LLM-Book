@@ -1,25 +1,29 @@
-# Overview
+# Introduction
 
-## About Me
+This book is a practical guide to building applications on top of large language models. Its main goal is to show how to design, develop, and bring to production AI systems in which a language model is one of the core components.
 
-Hi! I'm Nikita Goryachev, a Senior AI/ML Engineer at Sber. My team implements SOTA algorithms in NLP and recommendation systems. We organize industry meetups, participate in conferences (RecSys in Singapore, AI Journey in Moscow), and develop RePlay — an open-source library for recommendations.
+Over the last few years, LLMs have dramatically lowered the barrier to entry in software development. Today you can build a prototype of a chatbot, an assistant, an agent with access to various tools, or a content generation service in a single evening.
 
-## About the Book
+We will build full-fledged LLM applications in which the model receives the right context, works correctly with data sources, and uses tools through clear contracts. This requires consistency across architecture, data, infrastructure, and product logic.
 
-This book is a practical guide for data scientists, ML engineers, developers, and anyone working with modern AI. We explore LLMs, conversational AI, and LLM integration into development processes, with a focus on LLMOps (MLOps for Large Language Models). The goal is to provide clear tools and approaches to harness AI's potential in practice.
+The book walks systematically through the fundamentals of LLM development:
 
-The approaches and examples are practical: how to embed LLMs in business scenarios (customer support with chatbots, personalization with recommendations, efficiency improvements with MLOps). The book helps bridge the gap between complex technologies and practice, showing how to use AI for growth and value.
+- basic interaction with models and prompt engineering
+- building query chains and structured workflows
+- working with documents, embeddings, semantic search, and RAG
+- designing agentic systems and integrating tools
+- fine-tuning, LoRA/QLoRA, and model customization
+- memory, personalization, and context management
+- multimodal models for text, images, and audio
+- open-source models, local deployment, and hybrid architectures
+- production deployment, monitoring, and scaling
 
-## Chapter 1: OpenAI API Fundamentals
+At every stage we discuss not only "how to do it" but also "when it is actually needed." This matters because in LLM development there are almost always several paths to the same goal: you can improve the prompt, add RAG, fine-tune the model, connect a tool, change the data format, or replace the generative part with simpler logic altogether.
 
-Introduction to ChatGPT API: capabilities, classification, and applications. Overview of advanced moderation, enhanced machine reasoning, prompt chaining, and building and evaluating LLM applications.
+We place special emphasis on production thinking. You need to understand how a solution will behave on the long tail of queries, how it will degrade when external services fail, what it will cost as load grows, how to test it after a model update, and how to detect a drop in quality before users notice it. That is why the book pays so much attention to quality evaluation, CI/CD, fallback strategies, cost management, and operational risks.
 
-## Chapter 2: Conversational Chatbots with LangChain
+The book is written for developers, ML engineers, data scientists, architects, and tech leads who build AI products. Deep mathematical preparation in NLP is not required, but general development experience will help: an understanding of APIs, data, backend development, basic infrastructure, and the software development lifecycle.
 
-Practical chatbot development with LangChain: from environment setup to advanced retrieval. Special attention to context and dialogue memory for "human-like" interactions.
+Keep in mind that tools change faster than text can be updated. Models, APIs, and frameworks will keep evolving, some concrete examples will become outdated, and some best practices will stop being relevant. So the main focus of this book is not memorizing particular libraries but understanding the principles of development.
 
-## Chapter 3: LLMOps
-
-Structured guide to integrating LLMs into dev workflows: model selection and tuning, deployment, monitoring, automation, and best practices. Practical cases and ethical aspects.
-
-This book is not just a collection of techniques, but a comprehensive guide to responsible and innovative AI use. Here you'll find technical, ethical, and practical aspects, as well as a roadmap for development in the rapidly changing world of LLMOps.
+LLMs speed up development, but they do not solve data and architecture problems on their own. They make it possible to build impressive MVPs quickly, but they demand a much more careful approach once they become part of a product. And the more powerful models become, the more important it is to understand where to use them, how to constrain them, what to complement them with, and how to build them into a system so that it is useful, reliable, and economically justified.

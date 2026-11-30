@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Strategies for working with long context
+
+rectangle "Stuff" as stuff #EAFAF1 {
+    rectangle "Doc 1 + Doc 2 + Doc 3\n↓\nOne prompt → LLM → Answer" as stuff_flow #ABEBC6
+    note bottom
+        ✅ Simple
+        ✅ Preserves links between documents
+        ❌ Limited by the window size
+        Suitable for: up to ~5 documents
+    end note
+}
+
+rectangle "MapReduce" as mr #E8F4FD {
+    rectangle "Doc 1 → LLM → Partial answer 1\nDoc 2 → LLM → Partial answer 2\nDoc 3 → LLM → Partial answer 3\n↓\nCombining → LLM → Final answer" as mr_flow #AED6F1
+    note bottom
+        ✅ Handles large volumes
+        ✅ Parallel processing
+        ❌ Many LLM calls
+        ❌ May lose connections
+    end note
+}
+
+rectangle "Refine" as refine #FEF9E7 {
+    rectangle "Doc 1 → LLM → Answer v1\nDoc 2 + Answer v1 → LLM → Answer v2\nDoc 3 + Answer v2 → LLM → Final" as refine_flow #F9E79F
+    note bottom
+        ✅ Coherent final answer
+        ✅ Context accumulates
+        ❌ Sequential processing
+        ❌ Depends on document order
+    end note
+}
+
+@enduml

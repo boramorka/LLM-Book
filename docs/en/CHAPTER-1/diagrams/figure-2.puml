@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #F0F4FF
+skinparam activityBorderColor #4A6FA5
+skinparam activityDiamondBackgroundColor #FFF3E0
+skinparam activityDiamondBorderColor #E65100
+skinparam arrowColor #4A6FA5
+
+start
+:User input;
+
+partition "Level 1: Patterns" {
+  :Search for injection patterns\n(regex: "ignore instructions",\n"forget everything", "new role"...);
+
+  if (Pattern found?) then (yes)
+    :Block; <<#FFD0D0>>
+    stop
+  else (no)
+  endif
+}
+
+partition "Level 2: Separation" {
+  :Sanitization\n(removing markers);
+  :Wrap in <<<USER_INPUT>>>\nseparating instructions\nfrom data;
+}
+
+:Safe prompt\nsent to the LLM; <<#D0FFD0>>
+stop
+
+@enduml

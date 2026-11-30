@@ -1,0 +1,59 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam defaultFontName "Segoe UI"
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 24
+skinparam ranksep 24
+top to bottom direction
+
+title How embeddings work: from text to meaning
+
+rectangle "Source texts" as texts #FCF3CF {
+    rectangle "“How do I set up\nnotifications?”" as t1 #FDEBD0
+    rectangle "“Configuring\nalerts”" as t2 #FDEBD0
+    rectangle "“A recipe\nfor borscht”" as t3 #FDEBD0
+}
+
+rectangle "Embedding model" as model #E8DAEF {
+    rectangle "text-embedding-ada-002\nor sentence-transformers" as m1 #D7BDE2
+}
+
+rectangle "Vector representations" as vectors #E8F4FD {
+    rectangle "[0.12, -0.34, 0.56, ...]" as v1 #AED6F1
+    rectangle "[0.11, -0.33, 0.55, ...]" as v2 #AED6F1
+    rectangle "[-0.78, 0.91, -0.02, ...]" as v3 #F5B7B1
+}
+
+rectangle "Semantic distances" as meaning #F4F6F7 {
+    rectangle "cosine ≈ 0.95\nVery close meaning" as sim #D5F5E3
+    rectangle "cosine ≈ 0.05\nUnrelated meanings" as diff #FADBD8
+}
+
+rectangle "Takeaway" as legend #FFF8E1 {
+    rectangle "Texts with similar meaning become close vectors.\nTexts with different meanings end up far apart.\nSearch works by meaning, not by words." as note1 #FFFDE7
+}
+
+texts -down-> model
+model -down-> vectors
+vectors -down-> meaning
+meaning -down-> legend
+
+t1 -[hidden]right- t2
+t2 -[hidden]right- t3
+
+v1 -[hidden]right- v2
+v2 -[hidden]right- v3
+
+t1 --> v1
+t2 --> v2
+t3 --> v3
+
+v1 -[#27AE60,thickness=3]-> v2
+v1 -[#E74C3C,thickness=3]-> v3
+
+v2 --> sim
+v3 --> diff
+
+@enduml

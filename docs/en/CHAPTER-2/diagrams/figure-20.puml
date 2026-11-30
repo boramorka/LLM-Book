@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Integrating dialogue memory into RAG
+
+rectangle "Dialogue" as dialog #FCF3CF {
+    rectangle "Q: What are the password requirements?" as q1 #FDEBD0
+    rectangle "A: The password must contain..." as a1 #FDEBD0
+    rectangle "Q: And for the login?" as q2 #F5B7B1
+    q1 -down-> a1
+    a1 -down-> q2
+    note right of q2
+        ❌ Without context
+        it is unclear: login for what?
+    end note
+}
+
+rectangle "Reformulation" as reform #E8F4FD {
+    rectangle "LLM analyzes\nthe history + current question" as r1 #AED6F1
+    rectangle "“And for the login?”\n↓\n“What are the requirements\nfor the user's login?”" as r2 #82E0AA
+    r1 -down-> r2
+}
+
+rectangle "RAG pipeline" as rag #EAFAF1 {
+    rectangle "Search by the\nself-contained question" as search #ABEBC6
+    rectangle "Answer generation\nwith the full context" as gen #ABEBC6
+    search -down-> gen
+}
+
+q2 -right-> reform
+reform -right-> rag
+
+@enduml

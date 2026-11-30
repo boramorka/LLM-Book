@@ -1,0 +1,80 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam linetype ortho
+
+title Documentation indexing pipeline (DAG)
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+' --- Sources ---
+rectangle "**Data sources**" as sources #E3F2FD {
+  rectangle "📄 Confluence\nload_confluence_docs" as s1 #BBDEFB
+  rectangle "📝 Google Docs" as s2 #BBDEFB
+  rectangle "📁 Markdown files" as s3 #BBDEFB
+}
+
+note right of s1
+  space_key, URL, token
+end note
+
+' --- Processing ---
+rectangle "**Processing**" as processing #FFF3E0 {
+  rectangle "Merging documents" as merge #FFE0B2
+  rectangle "Chunking\nchunk_documents" as chunk #FFE0B2
+  rectangle "Creating embeddings\ncreate_embeddings" as embed #FFE0B2
+}
+
+note right of chunk
+  chunk_size = 1000
+  chunk_overlap = 200
+  RecursiveCharacterTextSplitter
+end note
+
+note right of embed
+  Batches of 100 texts
+  text-embedding-3-small
+end note
+
+' --- Indexing ---
+rectangle "**Indexing**" as indexing #E8F5E9 {
+  rectangle "Writing to the vector store\nindex_to_pinecone" as index #C8E6C9
+  rectangle "Index validation" as validate #C8E6C9
+}
+
+note right of index
+  upsert in batches of 100
+  namespace for versioning
+end note
+
+' --- Result ---
+rectangle "**Result**" as result #F3E5F5 {
+  rectangle "Index updated\nLogs and artifacts saved" as done #E1BEE7
+}
+
+' --- Flows ---
+s1 -down-> merge
+s2 -down-> merge
+s3 -down-> merge
+
+merge -down-> chunk
+chunk -down-> embed
+embed -down-> index
+index -down-> validate
+validate -down-> done
+
+' --- Note ---
+note left of processing
+  Kubeflow advantages:
+  • A failure of one source
+    does not stop the others
+  • Retry is possible
+    only for failed steps
+  • Centralized logs in the UI
+end note
+
+@enduml

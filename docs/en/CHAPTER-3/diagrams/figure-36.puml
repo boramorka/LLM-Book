@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Quiz generation pipeline in Kubeflow
+
+rectangle "**Input**" as input #E3F2FD {
+  rectangle "topics_json\ndifficulty\nnum_per_topic" as params #BBDEFB
+}
+
+rectangle "**generate_quizzes_batch**" as gen #FFF3E0;line.bold {
+  rectangle "For each topic:\n→ Generate N quizzes\n→ Validate each one\n→ Only those that pass\n  validation" as g1 #FFE0B2
+}
+
+rectangle "**filter_and_deduplicate**" as filter #E8F5E9;line.bold {
+  rectangle "Comparing questions\nfor similarity\n(similarity > 0.8 → duplicate)\n→ Keep unique ones" as f1 #C8E6C9
+}
+
+rectangle "**Output**" as output #F3E5F5 {
+  rectangle "JSON with unique\nvalid quizzes" as o1 #E1BEE7
+}
+
+input -[#1565C0,bold]-> gen
+gen -[#E65100,bold]-> filter : quizzes_json
+filter -[#7B1FA2,bold]-> output
+
+note bottom
+  Scaling: run on a cluster
+  Automation: on a schedule or trigger
+  Reproducibility: all parameters are fixed
+end note
+@enduml

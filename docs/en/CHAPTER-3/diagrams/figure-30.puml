@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam activity {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 13
+}
+
+title Versioning the pipeline configuration
+
+start
+
+:Run configuration\n(chunk_size, model, overlap...);
+
+:JSON serialization\nwith sorted keys;
+
+:SHA256 hash\n→ 12 characters;
+
+:Building the namespace:\n**v_{timestamp}_{config_hash}**;
+note right
+  Example:
+  v_20240115_143022_a3b7c9d2e1f4
+end note
+
+fork
+  :Indexing with this\nnamespace;
+fork again
+  :Saving the config\nalongside the results;
+end fork
+
+:Result: each run\nis uniquely identified;
+
+note right
+  **Rollback on degradation:**
+  Switch the namespace
+  back to the previous
+  index version
+end note
+
+stop
+@enduml

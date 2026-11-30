@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 15
+skinparam rectangle {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+    FontColor #2C3E50
+}
+
+title The problem RAG solves
+
+rectangle "Without RAG" as without #FDEDEC {
+    rectangle "User\nasks a question" as q1 #FCF3CF
+    rectangle "LLM answers\nfrom training data" as llm1 #E8DAEF
+    rectangle "❌ Hallucinations\n❌ Outdated data\n❌ No private data" as bad #F5B7B1
+    q1 -down-> llm1
+    llm1 -down-> bad
+}
+
+rectangle "With RAG" as with_rag #EAFAF1 {
+    rectangle "User\nasks a question" as q2 #FCF3CF
+    rectangle "Search for relevant\ndocuments" as search #AED6F1
+    rectangle "LLM answers\nbased on the context" as llm2 #E8DAEF
+    rectangle "✅ Accurate answers\n✅ Up-to-date data\n✅ Links to sources" as good #ABEBC6
+    q2 -down-> search
+    search -down-> llm2
+    llm2 -down-> good
+}
+
+without -right[hidden]-> with_rag
+
+@enduml

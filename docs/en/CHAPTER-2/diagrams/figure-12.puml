@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Loading documents: from different sources into a unified format
+
+left to right direction
+
+rectangle "Sources" as sources #FEF9E7 {
+    rectangle "PDF" as pdf #F5CBA7
+    rectangle "Web pages" as web #F5CBA7
+    rectangle "Notion / Docs" as notion #F5CBA7
+    rectangle "Video / Audio" as media #F5CBA7
+    rectangle "Code / Markdown" as code #F5CBA7
+}
+
+rectangle "Loaders" as loaders #E8F4FD {
+    rectangle "PyPDFLoader\nPDFPlumberLoader" as pdf_l #AED6F1
+    rectangle "WebBaseLoader\n+ BeautifulSoup" as web_l #AED6F1
+    rectangle "NotionDirectoryLoader" as notion_l #AED6F1
+    rectangle "YoutubeLoader\n+ Whisper" as media_l #AED6F1
+    rectangle "TextLoader\nUnstructuredLoader" as code_l #AED6F1
+}
+
+rectangle "Processing" as processing #EAFAF1 {
+    rectangle "Text\nnormalization" as norm #ABEBC6
+    rectangle "Removing\nartifacts" as clean #ABEBC6
+    rectangle "Metadata\nenrichment" as enrich #ABEBC6
+}
+
+rectangle "Unified format" as output #E8DAEF {
+    rectangle "Document(\n  page_content,\n  metadata\n)" as doc_obj #D7BDE2
+}
+
+pdf --> pdf_l
+web --> web_l
+notion --> notion_l
+media --> media_l
+code --> code_l
+
+pdf_l --> norm
+web_l --> norm
+notion_l --> norm
+media_l --> norm
+code_l --> norm
+
+norm --> clean
+clean --> enrich
+enrich --> doc_obj
+
+@enduml

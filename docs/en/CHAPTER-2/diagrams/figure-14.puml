@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Building and storing a vector index
+
+rectangle "Text chunks" as chunks #FCF3CF
+
+rectangle "Embedding model" as emb_model #E8DAEF
+
+rectangle "Vectors (embeddings)" as vectors #AED6F1
+
+rectangle "Vector databases" as vdb #EAFAF1 {
+    rectangle "Chroma\n─────────\nLightweight, for prototypes\nLocal storage\nSimple API" as chroma #ABEBC6
+
+    rectangle "FAISS (Meta)\n─────────\nHigh speed\nLocal operation\nHNSW / IVF indexes" as faiss #ABEBC6
+
+    rectangle "Pinecone / Milvus\n─────────\nCloud solutions\nScaling\nPre-filtering" as cloud #ABEBC6
+}
+
+rectangle "Search" as search #FEF9E7 {
+    rectangle "Query → vector → top-k nearest" as query #F9E79F
+}
+
+chunks -down-> emb_model : generation
+emb_model -down-> vectors
+vectors -down-> vdb : storage
+vdb -down-> search : similarity_search
+
+note right of vdb
+    Search algorithms:
+    • Flat — exact, O(n)
+    • HNSW — fast, recall 95%+
+    • IVF — clustered, economical
+end note
+
+@enduml

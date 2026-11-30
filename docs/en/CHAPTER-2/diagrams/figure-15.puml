@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam activity {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+}
+
+title Evaluating search quality
+
+start
+
+:Prepare a test set:\npairs (query, relevant documents);
+
+:Run the search for\neach query;
+
+fork
+    :Accuracy@k\n──────────\nShare of queries for which\nat least 1 relevant\ndocument is in the top-k;
+fork again
+    :MRR\n──────────\nAverage reciprocal position\nof the first relevant\ndocument (1/rank);
+fork again
+    :NDCG\n──────────\nAccounts for the positions\nof all relevant\ndocuments in the ranking;
+end fork
+
+:Compare the metrics\nacross configurations;
+
+if (Metrics are satisfactory?) then (yes)
+    :Use the configuration\nin production;
+    stop
+else (no)
+    :Change the parameters:\n• embedding model\n• chunk size\n• search strategy;
+    stop
+endif
+
+@enduml

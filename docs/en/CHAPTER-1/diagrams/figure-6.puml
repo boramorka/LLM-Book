@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+rectangle "Input\ndata" as Input #FFFDE7
+
+rectangle "Step 1\nFact\nextraction" as Step1 #E3F2FD
+rectangle "Step 2\nCategorization" as Step2 #E3F2FD
+rectangle "Step 3\nResponse\ngeneration" as Step3 #E3F2FD
+rectangle "Step 4\nFormat\nvalidation" as Step4 #E3F2FD
+
+rectangle "Result" as Output #D0FFD0
+
+Input -right-> Step1 : JSON
+Step1 -right-> Step2 : JSON
+Step2 -right-> Step3 : JSON
+Step3 -right-> Step4 : JSON
+Step4 -right-> Output
+
+note bottom of Step1
+  Each step:
+  a narrow task +
+  a clear contract
+end note
+
+note bottom of Step3
+  Intermediate
+  results
+  are saved
+end note
+@enduml

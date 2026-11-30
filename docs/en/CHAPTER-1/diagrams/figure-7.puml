@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam activityBackgroundColor #F0F4FF
+skinparam activityBorderColor #4A6FA5
+skinparam activityDiamondBackgroundColor #FFF3E0
+skinparam activityDiamondBorderColor #E65100
+skinparam arrowColor #4A6FA5
+
+start
+:Incoming customer request;
+:Fact extraction;
+:Categorization;
+
+if (Category?) then (INFORMATION)
+  if (In FAQ?) then (yes)
+    :Return a ready\nanswer from the FAQ; <<#D0FFD0>>
+    stop
+  else (no)
+  endif
+elseif (COMPLAINT) then
+  :Severity analysis;
+  :Generate an apologetic\nresponse;
+  :Hand off\nto an operator; <<#FFD0D0>>
+  stop
+elseif (OTHER, LOW) then
+  :Standard\nconfirmation; <<#D0FFD0>>
+  stop
+else (complex case)
+endif
+
+:Response generation (LLM);
+:Response validation;
+:Final answer; <<#D0FFD0>>
+stop
+
+@enduml

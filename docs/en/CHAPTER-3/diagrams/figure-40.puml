@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Three sources of change and protection against them
+
+rectangle "**Data changes**" as data #E3F2FD {
+  rectangle "Documentation is updated\nNew sources appear\nOutdated ones are removed" as d1 #BBDEFB
+}
+rectangle "→ Incremental\nreindexing\n+ versioning of\nindexes" as dsol #E8F5E9
+
+rectangle "**Dependencies get updated**" as deps #FFF3E0 {
+  rectangle "A new LangChain release\nchanges the API/behavior" as dep1 #FFE0B2
+}
+rectangle "→ Pinned versions\nin requirements.txt\n+ tests on updates" as depsol #E8F5E9
+
+rectangle "**Model providers\nget updated**" as model #FCE4EC {
+  rectangle "The model behaves differently\nthan a month ago\nwithout notice" as m1 #FFCDD2
+}
+rectangle "→ Regression tests\n+ self-hosted models\n+ pinned API versions" as msol #E8F5E9
+
+data -[#1565C0,bold]-> dsol
+deps -[#E65100,bold]-> depsol
+model -[#C62828,bold]-> msol
+
+note bottom
+  **Principle:** resilience to change
+  requires deliberate design
+end note
+@enduml

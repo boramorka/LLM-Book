@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam object {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+    FontColor #2C3E50
+}
+
+title Key concepts of a RAG system
+
+object "Document" as doc #FCF3CF {
+    page_content = "Article text..."
+    metadata = {source, date, author}
+    --
+    A unit of content from any source
+}
+
+object "Chunk" as chunk #AED6F1 {
+    A fragment of a document
+    Size: 200–2000 characters
+    --
+    Overlap between neighboring chunks
+    preserves context at the boundaries
+}
+
+object "Embedding" as emb #E8DAEF {
+    A vector of 384–4096 numbers
+    --
+    Similar texts → close vectors
+    Search by meaning, not by words
+}
+
+object "Index" as idx #ABEBC6 {
+    A structure for fast search
+    --
+    HNSW, IVF, Flat
+    Chroma, FAISS, Pinecone
+}
+
+object "Retriever" as ret #F5CBA7 {
+    Query → relevant documents
+    --
+    Semantic search
+    Hybrid search
+    Filtering by metadata
+}
+
+doc -down-> chunk : splitting
+chunk -down-> emb : vectorization
+emb -down-> idx : storage
+idx -down-> ret : search
+
+@enduml

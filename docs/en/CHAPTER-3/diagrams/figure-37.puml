@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Three types of artifacts that require versioning
+
+rectangle "**Prompts**" as prompts #FCE4EC {
+  rectangle "Change most often\nA small change =\na change in behavior\n──\nSeparate files + git\nVersion in the metadata\nof each run" as p1 #FFCDD2
+}
+
+rectangle "**Data**" as data #E3F2FD {
+  rectangle "Knowledge bases, documents\nUpdate → change in\nRAG quality\n──\nVersioned\nnamespaces in\nvector databases" as d1 #BBDEFB
+}
+
+rectangle "**Configuration**" as config #FFF3E0 {
+  rectangle "Chunking parameters\nChoice of model\nValidation thresholds\n──\nStored with\nthe results of\neach run" as c1 #FFE0B2
+}
+
+rectangle "**Reproducibility**\nAny previous result\ncan be reproduced" as repro #E8F5E9;line.bold
+
+prompts -[#C62828,bold]-> repro
+data -[#1565C0,bold]-> repro
+config -[#E65100,bold]-> repro
+@enduml

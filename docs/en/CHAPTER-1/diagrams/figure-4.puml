@@ -1,0 +1,12 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+component "Direct answer\n---\nQuestion -> Answer (one step)\nAn error on the first token =\nthe whole answer is wrong\nHard to tell where the error is\n---\nSuperficial, hard\nto debug" as Direct #FCE4EC
+
+component "Chain of Thought\n---\nQuestion -> Step 1 -> Step 2\n-> ... -> Answer\nEach step relies\non the previous one\n---\nDeep analysis,\neasy to debug" as CoT #E8F5E9
+
+Direct -[hidden]right-> CoT
+@enduml

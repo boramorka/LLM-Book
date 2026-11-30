@@ -1,0 +1,51 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam ArrowColor #4A6FA5
+skinparam ArrowThickness 1.2
+
+skinparam rectangle {
+  RoundCorner 18
+  FontSize 12
+  Padding 10
+  BorderColor #4A6FA5
+}
+
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #D6B656
+  FontSize 11
+}
+
+title Chain of Thought: how a solution takes shape
+
+rectangle "**Task**" as Task #FFFDE7
+
+rectangle "**Step 1. Task analysis**\nIdentifying key facts\nand constraints" as S1 #E3F2FD
+
+rectangle "**Step 2. Searching for options**\nListing possible\nways to solve it" as S2 #E3F2FD
+
+rectangle "**Step 3. Comparing options**\nEvaluating the cost, timing,\nand risks of each approach" as S3 #E3F2FD
+
+rectangle "**Step 4. Choosing a solution**\nJustifying the optimal\noption" as S4 #E3F2FD
+
+rectangle "**Final result**" as Result #D0FFD0
+
+Task -down-> S1 : initial context
+S1 -down-> S2 : facts and constraints
+S2 -down-> S3 : solution options
+S3 -down-> S4 : options + evaluation
+S4 -down-> Result : chosen approach
+
+note right of S2
+Each next step
+uses the results
+of the previous steps
+and refines the solution
+end note
+
+@enduml

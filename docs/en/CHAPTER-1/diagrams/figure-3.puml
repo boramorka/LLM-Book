@@ -1,0 +1,12 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam RectangleBackgroundColor #F0F4FF
+skinparam RectangleBorderColor #4A6FA5
+skinparam ArrowColor #4A6FA5
+
+component "Synchronous approach\n---\n1. Check input\n2. Wait...\n3. Generate\n4. Wait...\n5. Check output\n---\nSequential\nHigher latency\nSimpler implementation" as Sync #FCE4EC
+
+component "Asynchronous approach\n---\nInput check + generation\nrun in parallel!\nThen output check\n---\nLower latency\ncancel() on block" as Async #E8F5E9
+
+Sync -[hidden]right-> Async
+@enduml

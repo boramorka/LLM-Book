@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam activity {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 13
+}
+
+title Multi-level validation of generated quizzes
+
+start
+
+partition "**Structural validation**" #E3F2FD {
+  :Is the JSON valid?;
+  :Are all required fields\npresent?;
+  :Do the types match?\n(options = list, 4 items);
+  :Question length\n10–500 characters?;
+}
+
+partition "**Semantic validation**" #FFF3E0 {
+  :Is the correct answer\namong the options?;
+  note right
+    Fuzzy comparison:
+    substring check
+    when there is no exact
+    match
+  end note
+  :Does the question contain\nthe topic keywords?;
+  :Are the answer options\nnon-duplicated?;
+}
+
+if (All checks passed?) then (yes)
+  :✅ validation_passed = True;
+  :Quiz is ready\nfor the user;
+else (no)
+  :❌ validation_passed = False;
+  :validation_errors = [...];
+  :Quiz is filtered out;
+endif
+
+stop
+@enduml

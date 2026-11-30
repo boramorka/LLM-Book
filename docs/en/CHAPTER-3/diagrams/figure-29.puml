@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Two ways of passing data between components
+
+rectangle "Component A" as a #E8F5E9
+rectangle "Component B" as b #E8F5E9
+
+rectangle "**Simple types**\n(automatic serialization)" as simple #E3F2FD {
+  rectangle "int, str, float\nbool, list, dict" as types #BBDEFB
+  rectangle "Automatic\nserialization via JSON" as auto #BBDEFB
+  types -[hidden]-> auto
+}
+
+rectangle "**Artifacts**\n(for large data)" as complex #FFF3E0 {
+  rectangle "Input/Output\nDataset, Model" as atypes #FFE0B2
+  rectangle "Saved to S3 / GCS\nAccess by file path" as store #FFE0B2
+  atypes -[hidden]-> store
+}
+
+' --- Data flows ---
+a -down[#1565C0,bold]-> simple : return value
+simple -down[#1565C0,bold]-> b : function arguments
+
+a -down[#E65100,bold]-> complex : write to file\n(output.path)
+complex -down[#E65100,bold]-> b : read from file\n(input.path)
+
+note bottom
+  Simple types are convenient for parameters
+  and small results
+
+  Artifacts are used for working with files,
+  datasets and models, and make
+  debugging and analysis easier
+end note
+
+@enduml

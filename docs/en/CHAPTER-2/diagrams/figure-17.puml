@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+left to right direction
+
+title Filtering by metadata: post- vs pre-filtering
+
+rectangle "Post-filtering" as post #FEF9E7 {
+    rectangle "1. Vector search\ntop-k=20" as p1 #F9E79F
+    rectangle "2. Filter\nby metadata" as p2 #F9E79F
+    rectangle "3. Result:\nmay be < k" as p3 #F5B7B1
+
+    p1 -down-> p2
+    p2 -down-> p3
+
+    note right of post
+        ✅ Simple to implement
+        ❌ May return few results
+        ❌ Poor for narrow filters
+    end note
+}
+
+rectangle "Pre-filtering" as pre #EAFAF1 {
+    rectangle "1. Filter\nby metadata" as r1 #ABEBC6
+    rectangle "2. Vector search\namong the filtered" as r2 #ABEBC6
+    rectangle "3. Result:\nguaranteed k" as r3 #82E0AA
+
+    r1 -down-> r2
+    r2 -down-> r3
+
+    note right of pre
+        ✅ Guarantees k results
+        ✅ Better for narrow filters
+        ❌ More complex to implement
+        ❌ Not every DB supports it
+    end note
+}
+
+@enduml

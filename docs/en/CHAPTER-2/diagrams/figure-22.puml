@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Managing dialogue memory: three types + a hybrid
+
+rectangle "ConversationBufferMemory" as buf #FCF3CF {
+    rectangle "Message 1\nMessage 2\nMessage 3\n...\nMessage N" as buf_c #FDEBD0
+    note bottom
+        ✅ Full history
+        ❌ Grows without limit
+        For: short sessions
+    end note
+}
+
+rectangle "BufferWindowMemory" as win #E8F4FD {
+    rectangle "...\nMessage N-2\nMessage N-1\nMessage N" as win_c #AED6F1
+    note bottom
+        ✅ Fixed size
+        ❌ Early context is lost
+        For: medium sessions
+    end note
+}
+
+rectangle "SummaryMemory" as sum #E8DAEF {
+    rectangle "Brief summary\nof the whole dialogue\n(2-3 sentences)" as sum_c #D7BDE2
+    note bottom
+        ✅ Saves tokens
+        ❌ Details are lost
+        For: long sessions
+    end note
+}
+
+rectangle "Hybrid memory (best approach)" as hybrid #EAFAF1 {
+    rectangle "Summarizing\nold messages" as h_sum #ABEBC6
+    rectangle "──────────" as h_sep #EAFAF1
+    rectangle "Last k\nmessages in full" as h_recent #82E0AA
+    h_sum -down-> h_sep
+    h_sep -down-> h_recent
+    note bottom
+        ✅ Full recent context
+        ✅ Savings on old history
+        ✅ Overall context preserved
+    end note
+}
+
+@enduml

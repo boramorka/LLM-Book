@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam nodesep 8
+skinparam ranksep 8
+skinparam component {
+    BackgroundColor #E8F4FD
+    BorderColor #3498DB
+}
+
+title Architecture of a chatbot with RAG
+
+package "User" as user #FCF3CF {
+    [Web chat / Messenger / API] as ui
+}
+
+package "Interface layer" as interface_layer #FEF9E7 {
+    [Receiving messages] as recv
+    [Displaying answers\n+ sources] as display
+}
+
+package "Memory layer" as memory_layer #E8DAEF {
+    [Dialogue history] as history
+    [Summarizing\nold messages] as summary
+    [Query\nreformulation] as reformulate
+}
+
+package "Retrieval layer" as retrieval_layer #E8F4FD {
+    [Vector search] as vsearch
+    [Filtering by\nmetadata] as filter
+    [Reranking] as rerank
+}
+
+package "Generation layer" as generation_layer #EAFAF1 {
+    [Prompt assembly:\ninstructions + context\n+ history + question] as prompt_build
+    [LLM generates the answer] as llm_gen
+    [Post-processing\nand validation] as postprocess
+}
+
+ui -down-> recv
+recv -down-> reformulate
+history -right-> reformulate
+summary -right-> history
+reformulate -down-> vsearch
+vsearch -down-> filter
+filter -down-> rerank
+rerank -down-> prompt_build
+history -down[hidden]-> prompt_build
+prompt_build -down-> llm_gen
+llm_gen -down-> postprocess
+postprocess -up-> display
+display -up-> ui
+
+@enduml

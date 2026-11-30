@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Managing the context window
+
+rectangle "Model context window (e.g. 8000 tokens)" as window #FEFEFE {
+
+    rectangle "🔧 System prompt\n(instructions, rules)\n~500 tokens" as sys #E8DAEF
+
+    rectangle "📄 Found documents\n(context from the knowledge base)\n~60% of the remainder" as docs #ABEBC6
+
+    rectangle "💬 Dialogue history\n(latest messages)\n~40% of the remainder" as hist #AED6F1
+
+    rectangle "❓ User question\n~100 tokens" as question #FCF3CF
+
+    rectangle "🔒 Reserve for the answer\n~1000 tokens" as reserve #F5B7B1
+}
+
+sys -down[hidden]-> docs
+docs -down[hidden]-> hist
+hist -down[hidden]-> question
+question -down[hidden]-> reserve
+
+note right of window
+    Filling priority:
+    1. System prompt (always)
+    2. Question (always)
+    3. Documents (up to 60% of the remainder)
+    4. History (what is left)
+    5. Reserve for the answer (always)
+
+    When space runs short:
+    • The history is trimmed (old messages)
+    • The number of documents is reduced
+end note
+
+@enduml

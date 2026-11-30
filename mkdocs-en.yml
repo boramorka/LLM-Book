@@ -44,41 +44,27 @@ extra:
       lang: ru
 
 nav:
-  - Overview: index.md
-  - CHAPTER-1. OPEN AI API:
+  - Introduction: index.md
+  - Full version of the book: 'full-version-start.md'
+  - CHAPTER-1. Fundamentals of Working with LLMs:
       - 1.1 Introduction: 'CHAPTER-1/1.1 Introduction.md'
       - 1.2 Classification: 'CHAPTER-1/1.2 Classification.md'
-      - 1.3 Advanced Moderation: 'CHAPTER-1/1.3 Advanced Moderation.md'
-      - 1.4 Elevating Machine Reasoning: 'CHAPTER-1/1.4 Advanced Machine Reasoning.md'
+      - 1.3 Guardrails, or Content Moderation: 'CHAPTER-1/1.3 Guardrails, or Content Moderation.md'
+      - 1.4 Chain of Thought: 'CHAPTER-1/1.4 Chain of Thought.md'
       - 1.5 The Power of Prompt Chaining: 'CHAPTER-1/1.5 The Power of Prompt Chaining.md'
-      - 1.6 Building and Evaluating LLM Applications: 'CHAPTER-1/1.6 Building and Evaluating LLM Applications.md'
-      - 1.7 Summary and Reflections: 'CHAPTER-1/1.7 Takeaways and Reflections.md'
-  - CHAPTER-2. LANGCHAIN:
-      - 2.1 Introduction: 'CHAPTER-2/2.1 Introduction.md'
-      - 2.2 LangChain Document Loaders: 'CHAPTER-2/2.2 LangChain Document Loaders.md'
+      - 1.6 The MVP Is Ready, What Did We Forget: 'CHAPTER-1/1.6 The MVP Is Ready, What Did We Forget.md'
+  - CHAPTER-2. Data, Embeddings, and RAG in the LangChain Ecosystem:
+      - 2.1 Introduction to RAG: 'CHAPTER-2/2.1 Introduction to RAG.md'
+      - 2.2 Loading Documents from Different Sources into a Unified Format: 'CHAPTER-2/2.2 Loading Documents from Different Sources into a Unified Format.md'
       - 2.3 Deep Dive into Text Splitting: 'CHAPTER-2/2.3 Deep Dive into Text Splitting.md'
       - 2.4 The Power of Embeddings: 'CHAPTER-2/2.4 The Power of Embeddings.md'
-      - 2.5 Semantic Search. Advanced Retrieval Strategies: 'CHAPTER-2/2.5 Semantic Search — Advanced Strategies.md'
-      - 2.6 RAG Systems. Techniques for Question Answering: 'CHAPTER-2/2.6 RAG — Techniques for QA.md'
-      - 2.7 Building Chatbots with LangChain: 'CHAPTER-2/2.7 Chatbots with LangChain.md'
-      - 2.8 Summary and Reflections: 'CHAPTER-2/2.8 Takeaways and Reflections.md'
-  - CHAPTER-3. LLMOPS:
+      - 2.5 Semantic Search. Taking It to Production: 'CHAPTER-2/2.5 Semantic Search. Taking It to Production.md'
+      - 2.6 RAG in Action. Techniques for QA: 'CHAPTER-2/2.6 RAG in Action. Techniques for QA.md'
+      - 2.7 Chatbots with LangChain: 'CHAPTER-2/2.7 Chatbots with LangChain.md'
+      - 2.8 Summary and Reflections: 'CHAPTER-2/2.8 Summary and Reflections.md'
+  - CHAPTER-3. Pipeline Orchestration and MLOps for LLM Systems:
       - 3.1 Introduction: 'CHAPTER-3/3.1 Introduction.md'
-      - 3.2 Mastering LLM Workflows with Kubeflow Pipelines: 'CHAPTER-3/3.2 Workflow with Kubeflow Pipelines.md'
-      - 3.3 Implementing the AI Quiz Generation Mechanism: 'CHAPTER-3/3.3 AI Quiz Generation Mechanism.md'
-      - 3.4 Summary and Reflections: 'CHAPTER-3/3.4 Takeaways and Reflections.md'
-  - Answers:
-      - 1.1 Introduction: 'CHAPTER-1/Answers 1.1.md'
-      - 1.2 Classification: 'CHAPTER-1/Answers 1.2.md'
-      - 1.3 Advanced Moderation: 'CHAPTER-1/Answers 1.3.md'
-      - 1.4 Elevating Machine Reasoning: 'CHAPTER-1/Answers 1.4.md'
-      - 1.5 The Power of Prompt Chaining: 'CHAPTER-1/Answers 1.5.md'
-      - 1.6 Building and Evaluating LLM Applications: 'CHAPTER-1/Answers 1.6.md'
-      - 2.2 LangChain Document Loaders: 'CHAPTER-2/Answers 2.2.md'
-      - 2.3 Deep Dive into Text Splitting: 'CHAPTER-2/Answers 2.3.md'
-      - 2.4 The Power of Embeddings: 'CHAPTER-2/Answers 2.4.md'
-      - 2.5 Semantic Search. Advanced Retrieval Strategies: 'CHAPTER-2/Answers 2.5.md'
-      - 2.6 RAG Systems. Techniques for Question Answering: 'CHAPTER-2/Answers 2.6.md'
-      - 2.7 Building Chatbots with LangChain: 'CHAPTER-2/Answers 2.7.md'
-      - 3.2 Mastering LLM Workflows with Kubeflow Pipelines: 'CHAPTER-3/Answers 3.2.md'
-      - 3.3 Implementing the AI Quiz Generation Mechanism: 'CHAPTER-3/Answers 3.3.md'
+      - 3.2 Orchestration with Kubeflow Pipelines: 'CHAPTER-3/3.2 Orchestration with Kubeflow Pipelines.md'
+      - 3.3 A Practical Example. Quiz Generation: 'CHAPTER-3/3.3 A Practical Example. Quiz Generation.md'
+      - 3.4 Summary and Conclusions: 'CHAPTER-3/3.4 Summary and Conclusions.md'
+      - 3.5 Full Version of the Book: 'CHAPTER-3/3.5 Full Version of the Book.md'

@@ -1,0 +1,68 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+
+title Error-handling strategies in Kubeflow
+
+skinparam activity {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontSize 13
+  RoundCorner 15
+}
+
+' --- Top level: Kubeflow ---
+partition "Kubeflow level" #E3F2FD {
+
+start
+:Running the component;
+
+if (Succeeded?) then (yes)
+  :Move to the next step;
+else (no)
+  :Configure retry\nnum_retries=3\nbackoff_duration=60s\nbackoff_factor=2.0;
+
+  note right
+    1st attempt: 60s
+    2nd attempt: 120s
+    3rd attempt: 240s
+  end note
+
+  if (Retry succeeded?) then (yes)
+    :Pipeline continues;
+  else (no)
+    :Pipeline finishes\nwith status failed;
+  endif
+endif
+
+stop
+}
+
+' --- Bottom level: component code ---
+partition "Component code level" #FFF3E0 {
+
+start
+:Calling an external API;
+
+repeat
+  :Execution attempt\n(attempt);
+
+  if (Rate limit?) then (yes)
+    :Wait\nsleep(2^attempt);
+    note right: exponential backoff
+  else (no)
+    :Save the result;
+    stop
+  endif
+
+repeat while (attempt < 3)
+
+:Handle the error\nembedding = None;
+
+stop
+}
+
+@enduml

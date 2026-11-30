@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+
+title The testing pyramid for LLM systems
+
+skinparam rectangle {
+  roundCorner 10
+  FontSize 12
+}
+
+rectangle "**Regression on golden set**\nKnown examples → regression checks\ncheck_regression(threshold=0.95)\nRun: on model/prompt changes" as reg #FCE4EC
+
+rectangle "**Integration tests**\nInteraction between components\nLLM mocks or real calls\nRun: on merge / deploy" as integ #FFF3E0
+
+rectangle "**Unit tests**\nParsers, validators, formatters\nFast, deterministic\nRun: every commit" as unit #E8F5E9
+
+unit -[#388E3C,bold]-> integ : ↑ broader coverage
+integ -[#E65100,bold]-> reg : ↑ more realism
+
+note right of unit
+  **Fast, cheap, frequent**
+  pytest + mocks
+end note
+
+note right of integ
+  **Medium speed**
+  Real dependencies
+end note
+
+note right of reg
+  **Slow, expensive, rare**
+  Real LLM calls
+  RegressionTestSuite
+end note
+@enduml

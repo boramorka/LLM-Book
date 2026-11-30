@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam rectanglePadding 15
+skinparam margin 40
+
+title Optimization levels
+
+rectangle "Prototype" as proto #FDEDEC {
+    rectangle "Basic search\nby cosine\nsimilarity" as base #F5B7B1
+}
+
+rectangle "Level 1: Index" as l1 #FEF9E7 {
+    rectangle "Choosing the structure\n(Flat → HNSW → IVF)" as idx #F9E79F
+}
+
+rectangle "Level 2: Filtering" as l2 #E8F4FD {
+    rectangle "Metadata +\npre/post-filtering\nMulti-tenancy" as filt #AED6F1
+}
+
+rectangle "Level 3: Ranking" as l3 #EAFAF1 {
+    rectangle "Cross-encoder\nreranking\nMMR for diversity\nSimilarity threshold" as rank #ABEBC6
+}
+
+rectangle "Level 4: Monitoring" as l4 #E8DAEF {
+    rectangle "Quality metrics\nDeduplication\nAlerts on\ndegradation" as mon #D7BDE2
+}
+
+rectangle "Production" as prod #EAFAF1 {
+    rectangle "A high-quality system\nwith quality control" as final #82E0AA
+}
+
+proto -down-> l1 : speed\noptimization
+l1 -down-> l2 : filtering\naccuracy
+l2 -down-> l3 : result\nquality
+l3 -down-> l4 : reliability\nin operation
+l4 -down-> prod
+
+@enduml

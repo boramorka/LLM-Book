@@ -1,0 +1,45 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultTextAlignment center
+skinparam linetype ortho
+top to bottom direction
+
+skinparam rectangle {
+  roundCorner 15
+  FontSize 12
+}
+
+title Structure of the quiz generation prompt
+
+rectangle "**Quiz generation prompt**" as prompt #E3F2FD {
+
+  rectangle "1. Role\n\"You are a generator of\neducational quizzes\"" as role #BBDEFB
+
+  rectangle "2. Context\nTopic: {topic_name}\nDescription: {topic_description}\nFacts: {facts}" as ctx #BBDEFB
+
+  rectangle "3. Requirements\n• the question is based on a fact\n• exactly 4 answer options\n• only 1 correct answer\n• plausible distractors\n• the specified difficulty level" as req #BBDEFB
+
+  rectangle "4. Output format\nJSON only\nno additional text\n+ an example of the structure" as fmt #BBDEFB
+
+  role -[hidden]-> ctx
+  ctx -[hidden]-> req
+  req -[hidden]-> fmt
+}
+
+rectangle "**Model response**" as output #E8F5E9 {
+  rectangle "question\noptions\ncorrect_answer\nexplanation\nbased_on_fact" as json #C8E6C9
+}
+
+prompt -down[#1565C0,bold]-> output : structured response
+
+note right of prompt
+  Key techniques:
+  • an explicit JSON schema
+  • the wording "JSON only"
+  • an example of the structure right in the prompt
+  • value substitution via a template
+end note
+
+@enduml
