@@ -23,6 +23,7 @@ docs_dir: docs/ru
 site_dir: site/ru
 
 markdown_extensions:
+  - admonition
   - meta
   - pymdownx.highlight
   - pymdownx.superfences
@@ -66,3 +67,4 @@ nav:
       - 3.2 Оркестрация с Kubeflow Pipelines: 'CHAPTER-3/3.2 Оркестрация с Kubeflow Pipelines.md'
       - 3.3 Практический пример. Генерация квизов: 'CHAPTER-3/3.3 Практический пример. Генерация квизов.md'
       - 3.4 Итоги и выводы: 'CHAPTER-3/3.4 Итоги и выводы.md'
+  - Полная версия книги: full-version.md
